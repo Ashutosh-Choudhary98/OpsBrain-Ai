@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-ops-bg text-white antialiased;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(0, 212, 255, 0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(124, 58, 237, 0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(16, 185, 129, 0.03) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #111827; }
+  ::-webkit-scrollbar-thumb { background: #2a3548; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #00d4ff; }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-ops-card/60 backdrop-blur-xl border border-ops-border/50 rounded-xl;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:border-ops-accent/30 hover:shadow-lg hover:shadow-ops-accent/5;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-ops-accent to-ops-accent2 bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 bg-gradient-to-r from-ops-accent to-ops-accent2 text-white font-medium rounded-lg
+           hover:opacity-90 transition-all duration-200 shadow-lg shadow-ops-accent/20;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-ops-card border border-ops-border text-white font-medium rounded-lg
+           hover:border-ops-accent/50 transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 bg-ops-surface border border-ops-border rounded-lg text-white
+           placeholder-ops-muted focus:outline-none focus:border-ops-accent/50 focus:ring-1 focus:ring-ops-accent/30
+           transition-all duration-200;
+  }
+
+  .status-green { @apply text-ops-success bg-ops-success/10 border-ops-success/30; }
+  .status-yellow { @apply text-ops-warning bg-ops-warning/10 border-ops-warning/30; }
+  .status-red { @apply text-ops-danger bg-ops-danger/10 border-ops-danger/30; }
+
+  .kpi-card {
+    @apply glass-card p-5 relative overflow-hidden;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-ops-muted hover:text-white
+           hover:bg-ops-accent/5 transition-all duration-200 text-sm font-medium;
+  }
+
+  .sidebar-link-active {
+    @apply sidebar-link text-white bg-ops-accent/10 border border-ops-accent/20;
+  }
+}
+
+/* React Flow custom styles */
+.react-flow__node { font-size: 12px; }
+.react-flow__edge-path { stroke-width: 2; }
